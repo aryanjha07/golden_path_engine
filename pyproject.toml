@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "golden-path-engine"
+version = "0.1.0"
+description = "Natural-language, policy-controlled Golden Path platform engine"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Golden Path Engine Contributors" }]
+dependencies = []
+
+[project.scripts]
+pathengine = "pathengine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pathengine*"]
+
+[tool.setuptools.package-data]
+pathengine = ["static/*"]

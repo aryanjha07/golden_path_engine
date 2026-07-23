@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Golden Path Engine</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">LOCAL DEVELOPER PLATFORM</div>
+        <h1>Golden Path Engine</h1>
+        <p>Describe an application. Get a deterministic, policy-checked infrastructure plan.</p>
+      </header>
+
+      <section class="composer">
+        <label for="prompt">What do you want to deploy?</label>
+        <textarea id="prompt" rows="5">Create a public Python FastAPI service called orders-api with a private PostgreSQL database and autoscaling between 2 and 6 replicas.</textarea>
+        <div class="controls">
+          <label>Parser
+            <select id="provider">
+              <option value="auto">Local model with offline fallback</option>
+              <option value="rules">Deterministic offline parser</option>
+              <option value="ollama">Require Ollama</option>
+            </select>
+          </label>
+          <button id="plan">Generate safe plan</button>
+        </div>
+      </section>
+
+      <div id="message" role="status"></div>
+      <section id="result" class="hidden">
+        <div class="result-heading">
+          <div>
+            <div class="eyebrow">PLAN</div>
+            <h2 id="plan-title"></h2>
+          </div>
+          <span id="status" class="badge"></span>
+        </div>
+
+        <div class="grid">
+          <article>
+            <h3>Interpreted intent</h3>
+            <dl id="intent"></dl>
+          </article>
+          <article>
+            <h3>Resources</h3>
+            <ul id="resources"></ul>
+          </article>
+        </div>
+
+        <article>
+          <h3>Policy checks</h3>
+          <div id="checks"></div>
+        </article>
+
+        <div class="apply-row">
+          <p>Simulation records the deployment lifecycle without changing infrastructure.</p>
+          <button id="apply" class="secondary">Approve simulation</button>
+        </div>
+      </section>
+
+      <section class="history">
+        <div class="result-heading">
+          <div>
+            <div class="eyebrow">HISTORY</div>
+            <h2>Recent plans</h2>
+          </div>
+          <button id="refresh" class="ghost">Refresh</button>
+        </div>
+        <div id="history"></div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
